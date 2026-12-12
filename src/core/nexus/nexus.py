@@ -15,4 +15,10 @@ class Nexus:
 
     def search(self, node, size):
 
-        return self.index.search(node, size)
+        knowledge = self.index.search(node, size)
+
+        for node, score in knowledge:
+
+            print(f"{score}\n{node.content}")
+
+        return knowledge
