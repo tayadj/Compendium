@@ -1,5 +1,6 @@
 @import "./styles/variables.css";
 @import "./styles/motion.css";
+@import "./styles/typography.css";
 @import "./styles/global.css";
 
 @import "./styles/views/main.css";

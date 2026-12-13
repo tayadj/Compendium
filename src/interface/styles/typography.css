@@ -1,0 +1,13 @@
+.bold {
+    font-weight: bold;
+}
+
+.italic {
+    font-style: italic;
+}
+
+.quote {
+    border-left: 2px solid; 
+    padding-left: 8px;
+    display: inline-block; 
+}

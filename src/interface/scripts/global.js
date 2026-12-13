@@ -6,8 +6,8 @@ export function transform(content) {
                        .replaceAll(">", "&gt;")
                        .replaceAll("\n", "<br>");
 
-    processed = processed.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
-    processed = processed.replace(/(^|<br>) *&gt; ?(.*?)(?=<br>|$)/g, "$1<span style = \"display: inline-block; border-left: 2px solid; padding-left: 8px;\">$2</span>")
+    processed = processed.replace(/\*\*(.*?)\*\*/g, "<span class = \"bold\">$1</span>");
+    processed = processed.replace(/(^|<br>) *&gt; ?(.*?)(?=<br>|$)/g, "$1<span class = \"quote\">$2</span>");
 
     return processed;
 }
