@@ -99,7 +99,7 @@ class Engine:
             f"\n"
             f"Knowledge:\n"
             f"\n"
-            f"{'\n\n---\n\n'.join([node.content for node, score in self.nexus.search(node, 5)])}"
+            f"{'\n\n---\n\n'.join([node.content for node, score in self.nexus.search(node, "dense", 5)])}"
         )
 
         answer = self.cortex.cognition.completion(context)

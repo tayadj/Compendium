@@ -197,13 +197,13 @@ class Sparse {
                 std::vector<std::pair<int, int>> postings;
                 postings.reserve(static_cast<size_t>(indexPostingSize));
                 for (uint64_t posting = 0; posting < indexPostingSize; ++posting) {
-                    int id = 0;
-                    stream.read(reinterpret_cast<char*>(&id), sizeof(id));
+                    int indexPostingIdx = 0;
+                    stream.read(reinterpret_cast<char*>(&indexPostingIdx), sizeof(indexPostingIdx));
 
-                    int frequency = 0;
-                    stream.read(reinterpret_cast<char*>(&frequency), sizeof(frequency));
+                    int indexPostingFrequency = 0;
+                    stream.read(reinterpret_cast<char*>(&indexPostingFrequency), sizeof(indexPostingFrequency));
         
-                    postings.emplace_back(id, frequency);
+                    postings.emplace_back(indexPostingIdx, indexPostingFrequency);
                 }
         
                 index.emplace(token, postings);
@@ -213,7 +213,7 @@ class Sparse {
         }
 
         void insert(const Node& node) {
-            int id = content.size();
+            int idx = content.size();
 
             std::vector<std::string> tokens = tokenize(node.content);
 
@@ -223,7 +223,7 @@ class Sparse {
             }
 
             for (const auto& item : frequencies){
-                index[item.first].emplace_back(id, item.second);
+                index[item.first].emplace_back(idx, item.second);
             }
 
             content.push_back(node);
@@ -344,10 +344,10 @@ class Dense {
                 uint64_t levelSize = static_cast<uint64_t>(level.size());
                 stream.write(reinterpret_cast<const char*>(&levelSize), sizeof(levelSize));
 
-                for (const auto& id : level) {
-                    uint64_t idSize = static_cast<uint64_t>(id.size());
-                    stream.write(reinterpret_cast<const char*>(&idSize), sizeof(idSize));
-                    if (idSize) { stream.write(reinterpret_cast<const char*>(id.data()), static_cast<std::streamsize>(idSize * sizeof(int))); }
+                for (const auto& idx : level) {
+                    uint64_t idxSize = static_cast<uint64_t>(idx.size());
+                    stream.write(reinterpret_cast<const char*>(&idxSize), sizeof(idxSize));
+                    if (idxSize) { stream.write(reinterpret_cast<const char*>(idx.data()), static_cast<std::streamsize>(idxSize * sizeof(int))); }
                 }
             }
 
@@ -428,7 +428,7 @@ class Dense {
         }
 
         void insert(const Node& node) {
-            int id = content.size();
+            int idx = content.size();
 
             int nodeLevel = std::min(globalMaxLevel, distribution(generator));
 
@@ -436,7 +436,7 @@ class Dense {
             index.emplace_back(nodeLevel + 1);
 
             if (entry == -1) {
-                entry = id;
+                entry = idx;
                 currentMaxLevel = nodeLevel;
 
                 return;
@@ -452,8 +452,8 @@ class Dense {
                 std::vector<int> selected = selectNeighbors(node.embedding, candidates);
 
                 for (int neighbor : selected) {
-                    addEdge(currentLevel, id, neighbor);
-                    addEdge(currentLevel, neighbor, id);
+                    addEdge(currentLevel, idx, neighbor);
+                    addEdge(currentLevel, neighbor, idx);
 
                     shrinkNeighbors(currentLevel, neighbor);
                 }
@@ -464,7 +464,7 @@ class Dense {
             }
 
             if (nodeLevel > currentMaxLevel) {
-                entry = id;
+                entry = idx;
                 currentMaxLevel = nodeLevel;
             }
 
@@ -482,13 +482,13 @@ class Dense {
             std::vector<int> found = beamSearch(query, entryNode, 0, sampleSizeSearch);
 
             std::vector<std::pair<float, int>> scored;
-            for (int id : found) { scored.emplace_back(distance(content[id].embedding, query), id); }
+            for (int idx : found) { scored.emplace_back(distance(content[idx].embedding, query), idx); }
             std::sort(scored.begin(), scored.end());
             scored.resize(size);
 
             std::vector<std::pair<Node, float>> result;
-            for (const auto& [dist, id] : scored) {
-                result.emplace_back(content[id], 1.0f - dist);
+            for (const auto& [dist, idx] : scored) {
+                result.emplace_back(content[idx], 1.0f - dist);
             }
 
             return result;
@@ -677,13 +677,35 @@ class Index {
             return;
         }
 
-        std::vector<std::pair<Node, float>> search(const Node& node, int size) {
-            std::vector<std::pair<Node, float>> sparseHits = sparse.search(node, size);
-            std::vector<std::pair<Node, float>> denseHits = dense.search(node, size);
-
+        std::vector<std::pair<Node, float>> search(const Node& node, const std::string& mode, int size) {
             std::vector<std::pair<Node, float>> result;
-            result.insert(result.end(), sparseHits.begin(), sparseHits.end());
-            result.insert(result.end(), denseHits.begin(), denseHits.end());
+
+            if (mode == "sparse") {
+                result = sparse.search(node, size);
+            }
+
+            if (mode == "dense") {
+                result = dense.search(node, size);
+            }
+
+            if (mode == "hybrid") {
+                auto evaluate = [&](const std::vector<std::pair<Node, float>>& hits) {
+                    for (size_t idx = 0; idx < hits.size(); ++idx) {
+                        float score = 1.0f / (60.f + (idx + 1));
+                        auto iterator = std::find_if(result.begin(), result.end(), [&](const auto& candidate) { return candidate.first.content == hits[idx].first.content; });
+                        if (iterator == result.end()) {
+                            result.emplace_back(hits[idx].first, score);
+                        } else {
+                            iterator->second += score;
+                        }
+                    }
+                };
+                
+                evaluate(sparse.search(node, size));
+                evaluate(dense.search(node, size));
+
+                std::sort(result.begin(), result.end(), [](const auto& x, const auto& y) { return x.second > y.second; });
+            }
 
             return result;
         }

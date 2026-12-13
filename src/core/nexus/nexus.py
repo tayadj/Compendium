@@ -13,12 +13,6 @@ class Nexus:
 
         return self.corpus.view(id)
 
-    def search(self, node, size):
+    def search(self, node, mode, size):
 
-        knowledge = self.index.search(node, size)
-
-        for node, score in knowledge:
-
-            print(f"{score}\n{node.content}")
-
-        return knowledge
+        return self.index.search(node, mode, size)
