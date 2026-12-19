@@ -67,7 +67,7 @@ class Corpus:
                         "size": len(self.storage[f"{unit}-000-000.json"])
                 }
 
-                for lesson, tasks in self.storage[f"{unit}-000-000.json"].items():
+                for lesson, exercises in self.storage[f"{unit}-000-000.json"].items():
 
                     data = pathlib.Path(f"{self.root}/{lesson}").read_text()
                     data = json.loads(data)
@@ -75,8 +75,8 @@ class Corpus:
                         "title": data["title"],
                         "description": data["description"],
                         "content": data["content"],
-                        "duration": int(len(data["content"]) / 1000 + 1 + len(tasks) * 1.5),
-                        "size": len(tasks)
+                        "duration": int(len(data["content"]) / 1000 + 1 + len(exercises) * 1.5),
+                        "size": len(exercises)
                     }
 
             case [unit, lesson, "000"]:
@@ -90,11 +90,11 @@ class Corpus:
                     "size": len(self.storage[f"{unit}-000-000.json"][f"{unit}-{lesson}-000.json"])
                 }
 
-            case [unit, lesson, task]:
+            case [unit, lesson, exercise]:
 
-                data = pathlib.Path(f"{self.root}/{unit}-{lesson}-{task}.json").read_text()
+                data = pathlib.Path(f"{self.root}/{unit}-{lesson}-{exercise}.json").read_text()
                 data = json.loads(data)
-                preview[f"{unit}-{lesson}-{task}"] = {
+                preview[f"{unit}-{lesson}-{exercise}"] = {
                     "type": data["type"],
                     "content": data["content"],
                     "size": len(self.storage[f"{unit}-000-000.json"][f"{unit}-{lesson}-000.json"])

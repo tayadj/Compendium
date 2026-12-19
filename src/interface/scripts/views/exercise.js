@@ -1,8 +1,8 @@
 import { transform } from "../../scripts/global.js";
 
-export function viewTask() {
+export function viewExercise() {
     const wrapper = document.querySelector("#wrapper");
-    wrapper.className = "task";
+    wrapper.className = "exercise";
     wrapper.dataset.view = location.hash.slice(location.hash.indexOf("-") + 1);
 
     const page = document.createElement("div");
@@ -43,7 +43,7 @@ async function load(page) {
         const data = await result.json();
 
         next.addEventListener("click", () => {
-            location.hash = `task-${id.slice(0, 7)}-${String(Math.floor(Math.random() * data[id].size) + 1).padStart(3, '0')}`;
+            location.hash = `exercise-${id.slice(0, 7)}-${String(Math.floor(Math.random() * data[id].size) + 1).padStart(3, '0')}`;
         })
 
         switch (data[id].type) {
@@ -201,7 +201,7 @@ async function load(page) {
 
             default: {
                 content.innerHTML = `
-                    Oops! Unknown task type.
+                    Oops! Unknown exercise type.
                 `;
                 return;
             }  

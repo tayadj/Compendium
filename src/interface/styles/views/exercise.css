@@ -1,4 +1,4 @@
-#wrapper.task .container {
+#wrapper.exercise .container {
     width: 960px;
     height: 100vh;
     margin: 0 auto;
@@ -7,7 +7,7 @@
     flex-direction: column; 
 }
 
-#wrapper.task .container .action {
+#wrapper.exercise .container .action {
     width: auto;
     height: auto;
     margin: var(--space-m) auto;
@@ -19,7 +19,7 @@
     flex-direction: row;
 }
 
-#wrapper.task .container .action .top  {
+#wrapper.exercise .container .action .top  {
     width: 64px;
     height: 24px;
     padding: 4px;
@@ -34,7 +34,7 @@
     background-color: var(--color-foreground);
 }
 
-#wrapper.task .container .action .bottom {
+#wrapper.exercise .container .action .bottom {
     width: 64px;
     height: 24px;
     padding: 4px;
@@ -49,7 +49,7 @@
     background-color: var(--color-foreground);
 }
 
-#wrapper.task .container .content {
+#wrapper.exercise .container .content {
     width: 688px;
     height: auto;
     padding: 16px;
@@ -59,7 +59,7 @@
     text-align: justify;
 }
 
-#wrapper.task .container .content #choice.form {
+#wrapper.exercise .container .content #choice.form {
     width: auto;
     height: auto;
     gap: var(--space-m);
@@ -68,7 +68,7 @@
     flex-direction: column;
 }
 
-#wrapper.task .container .content #choice.form .question {
+#wrapper.exercise .container .content #choice.form .question {
     width: auto;
     height: auto;
     padding: var(--space-m);
@@ -83,7 +83,7 @@
     background-color: var(--color-foreground);
 }
 
-#wrapper.task .container .content #choice.form .options {
+#wrapper.exercise .container .content #choice.form .options {
     width: auto;
     height: auto;
     gap: var(--space-m);
@@ -92,7 +92,7 @@
     flex-direction: column;
 }
 
-#wrapper.task .container .content #choice.form .options .option {
+#wrapper.exercise .container .content #choice.form .options .option {
     min-width: 320px;
     min-height: 24px;
     padding: 8px;
@@ -107,18 +107,18 @@
     background-color: var(--color-foreground);
 }
 
-#wrapper.task .container .content #choice.form .options .option.correct {
+#wrapper.exercise .container .content #choice.form .options .option.correct {
     color: #2e7d32; 
     background-color: #e4ffe6;
 }
 
-#wrapper.task .container .content #choice.form .options .option.incorrect {
+#wrapper.exercise .container .content #choice.form .options .option.incorrect {
     color: #c62828; 
     background-color: #ffe4e4;
 }
 
 
-#wrapper.task .container .content #essay.form {
+#wrapper.exercise .container .content #essay.form {
     width: auto;
     height: auto;
     gap: var(--space-m);
@@ -127,7 +127,7 @@
     flex-direction: column;
 }
 
-#wrapper.task .container .content #essay.form .question {
+#wrapper.exercise .container .content #essay.form .question {
     width: auto;
     height: auto;
     padding: var(--space-m);
@@ -142,7 +142,7 @@
     background-color: var(--color-foreground);
 }
 
-#wrapper.task .container .content #essay.form .input {
+#wrapper.exercise .container .content #essay.form .input {
     width: 100%;
     height: auto;
     min-height: 120px;
@@ -158,17 +158,17 @@
     background-color: var(--color-foreground);
 }
 
-#wrapper.task .container .content #essay.form .input.correct {
+#wrapper.exercise .container .content #essay.form .input.correct {
     color: #2e7d32; 
     background-color: #e4ffe6;
 }
 
-#wrapper.task .container .content #essay.form .input.incorrect {
+#wrapper.exercise .container .content #essay.form .input.incorrect {
     color: #c62828; 
     background-color: #ffe4e4;
 }
 
-#wrapper.task .container .content #essay.form .explanation {
+#wrapper.exercise .container .content #essay.form .explanation {
     width: auto;
     height: auto;
     padding: var(--space-m);
@@ -182,7 +182,7 @@
     background-color: var(--color-foreground);
 }
 
-#wrapper.task .container .content #match.form {
+#wrapper.exercise .container .content #match.form {
     width: auto;
     height: auto;
     gap: var(--space-m);
@@ -191,7 +191,7 @@
     flex-direction: column;
 }
 
-#wrapper.task .container .content #match.form .question {
+#wrapper.exercise .container .content #match.form .question {
     width: auto;
     height: auto;
     padding: var(--space-m);
@@ -206,7 +206,7 @@
     background-color: var(--color-foreground);
 }
 
-#wrapper.task .container .content #match.form .pairs {
+#wrapper.exercise .container .content #match.form .pairs {
     width: auto;
     height: auto;
     gap: var(--space-m);
@@ -215,7 +215,7 @@
     grid-template-columns: 1fr 1fr;
 }
 
-#wrapper.task .container .content #match.form .key {
+#wrapper.exercise .container .content #match.form .key {
     width: auto;
     height: auto;
     min-height: 24px;
@@ -232,7 +232,7 @@
     background-color: var(--color-foreground);
 }
 
-#wrapper.task .container .content #match.form .value {
+#wrapper.exercise .container .content #match.form .value {
     width: auto;
     height: auto;
     min-height: 24px;
@@ -251,21 +251,21 @@
     background-color: var(--color-foreground);
 }
 
-#wrapper.task .container .content #match.form .value.dragging {
+#wrapper.exercise .container .content #match.form .value.dragging {
     opacity: 0.5;
 }
 
-#wrapper.task .container .content #match.form .value.correct {
+#wrapper.exercise .container .content #match.form .value.correct {
     color: #2e7d32; 
     background-color: #e4ffe6;
 }
 
-#wrapper.task .container .content #match.form .value.incorrect {
+#wrapper.exercise .container .content #match.form .value.incorrect {
     color: #c62828; 
     background-color: #ffe4e4;
 }
 
-#wrapper.task .container .fill {
+#wrapper.exercise .container .fill {
     width: auto;
     height: auto;
 
@@ -273,7 +273,7 @@
     visibility: hidden;
 }
 
-#wrapper.task .container .footer {
+#wrapper.exercise .container .footer {
     width: auto;
     height: 40px;
     gap: var(--space-m);
@@ -284,7 +284,7 @@
     justify-content: center;
 }
 
-#wrapper.task .container .footer .item {
+#wrapper.exercise .container .footer .item {
     width: auto;
     height: auto;
 

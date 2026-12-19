@@ -41,7 +41,7 @@ async function load(page) {
             ${transform(data[id].content)}
         `;
         practice.addEventListener("click", () => {
-            location.hash = `task-${id.slice(0, 7)}-${String(Math.floor(Math.random() * data[id].size) + 1).padStart(3, '0')}`;
+            location.hash = `exercise-${id.slice(0, 7)}-${String(Math.floor(Math.random() * data[id].size) + 1).padStart(3, '0')}`;
         })
     } catch (error) {
         page.innerHTML = `Oops!`;

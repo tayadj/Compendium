@@ -51,7 +51,7 @@ async function load(page) {
             item.dataset.navigation = key;
             item.innerHTML = `
                 <div class = "title">${value.title}</div>
-                <div class = "description">${value.description}</br>${value.duration} min · ${value.size} tasks</div>
+                <div class = "description">${value.description}</br>${value.duration} min · ${value.size} exercises</div>
             `;
             item.addEventListener("click", () => {
                 location.hash = `lesson-${key}`;

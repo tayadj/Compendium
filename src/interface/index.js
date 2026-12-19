@@ -1,7 +1,7 @@
 import { viewMain } from "./scripts/views/main.js";
 import { viewUnit } from "./scripts/views/unit.js";
 import { viewLesson } from "./scripts/views/lesson.js";
-import { viewTask } from "./scripts/views/task.js";
+import { viewExercise } from "./scripts/views/exercise.js";
 
 
 
@@ -11,7 +11,7 @@ const routes = [
     { pattern: /^$/, view: viewMain },
     { pattern: /^#unit-\d{3}-\d{3}-\d{3}$/, view: viewUnit },
     { pattern: /^#lesson-\d{3}-\d{3}-\d{3}$/, view: viewLesson },
-    { pattern: /^#task-\d{3}-\d{3}-\d{3}$/, view: viewTask }
+    { pattern: /^#exercise-\d{3}-\d{3}-\d{3}$/, view: viewExercise }
 ];
 
 function render() {
