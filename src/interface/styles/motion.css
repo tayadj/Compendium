@@ -1,3 +1,4 @@
 .interactive:hover  { 
-    filter: brightness(0.96);
+    filter: brightness(0.99);
+    transform: scale(1.01);
 }

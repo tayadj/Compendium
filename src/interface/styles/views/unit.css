@@ -31,7 +31,7 @@
     -webkit-user-select: none;
     user-select: none;
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 }
 
 #wrapper.unit .container .header .card .icon {
@@ -95,7 +95,10 @@
 
     flex: none;
 
-    background-color: var(--color-background);
+    -webkit-user-select: none;
+    user-select: none;
+
+    background-color: var(--color-foreground);
 }
 
 #wrapper.unit .container .list .item .title {

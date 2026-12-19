@@ -3,13 +3,14 @@
     --space-xl: 96px;
 
     --color-background: rgb(245, 245, 247);
+    --color-foreground: rgb(255, 255, 255);
 
     --text-xs-font: 400 12px -apple-system, sans-serif;
-    --text-xs-color: rgba(0, 0, 0, 0.56);
+    --text-xs-color: rgba(29, 29, 31, 0.561);
 
     --text-m-font: 600 14px -apple-system, sans-serif;
-    --text-m-color: rgba(0, 0, 0, 0.78);
+    --text-m-color: rgba(29, 29, 31, 0.78);
 
     --text-xl-font: 800 36px -apple-system, sans-serif;
-    --text-xl-color: rgba(0, 0, 0, 0.14);
+    --text-xl-color: rgba(29, 29, 31, 0.14);
 }

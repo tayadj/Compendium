@@ -12,6 +12,9 @@
     height: auto;
     margin: var(--space-m) auto;
 
+    -webkit-user-select: none;
+    user-select: none;
+
     display: flex;
     flex-direction: row;
 }
@@ -28,7 +31,7 @@
     font: var(--text-xs-font);
     color: var(--text-xs-color);
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 }
 
 #wrapper.task .container .action .bottom {
@@ -43,7 +46,7 @@
     font: var(--text-xs-font);
     color: var(--text-xs-color);
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 }
 
 #wrapper.task .container .content {
@@ -77,7 +80,7 @@
     font: var(--text-m-font);
     color: var(--text-m-color);
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 }
 
 #wrapper.task .container .content #choice.form .options {
@@ -101,7 +104,7 @@
     font: var(--text-xs-font);
     color: var(--text-xs-color);
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 }
 
 #wrapper.task .container .content #choice.form .options .option.correct {
@@ -136,7 +139,7 @@
     font: var(--text-m-font);
     color: var(--text-m-color);
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 }
 
 #wrapper.task .container .content #essay.form .input {
@@ -152,7 +155,7 @@
     font: var(--text-xs-font);
     color: var(--text-xs-color);
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 }
 
 #wrapper.task .container .content #essay.form .input.correct {
@@ -176,7 +179,7 @@
     font: var(--text-xs-font);
     color: var(--text-xs-color);
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 }
 
 #wrapper.task .container .content #match.form {
@@ -200,7 +203,7 @@
     font: var(--text-m-font);
     color: var(--text-m-color);
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 }
 
 #wrapper.task .container .content #match.form .pairs {
@@ -226,7 +229,7 @@
     font: var(--text-xs-font);
     color: var(--text-xs-color);
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 }
 
 #wrapper.task .container .content #match.form .value {
@@ -245,7 +248,7 @@
     font: var(--text-xs-font);
     color: var(--text-xs-color);
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 }
 
 #wrapper.task .container .content #match.form .value.dragging {

@@ -35,7 +35,7 @@
     -webkit-user-select: none;
     user-select: none;
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 }
 
 #wrapper.main .container .carousel .item .icon {
@@ -86,7 +86,7 @@
 
     flex: 1; 
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
     
     font: var(--text-xs-font);
     color: var(--text-xs-color);
@@ -104,7 +104,7 @@
     -webkit-user-select: none;
     user-select: none;
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
 
     font: var(--text-xs-font);
     color: var(--text-xs-color);
@@ -121,7 +121,7 @@
     overflow: auto;
     visibility: hidden;
 
-    background-color: var(--color-background);
+    background-color: var(--color-foreground);
     
     font: var(--text-xs-font);
     color: var(--text-xs-color);
