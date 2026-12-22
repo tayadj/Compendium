@@ -50,11 +50,11 @@ class Engine:
 
                             self.nexus.index.insert(node)
 
-                for tasks in content.values():
+                for exercises in content.values():
 
-                    for task in tasks:
+                    for exercise in exercises:
 
-                        view = self.nexus.corpus.view(task[:-5])[task[:-5]]
+                        view = self.nexus.corpus.view(exercise[:-5])[exercise[:-5]]
 
                         if view["type"] == "choice":
 

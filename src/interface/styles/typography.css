@@ -6,8 +6,25 @@
     font-style: italic;
 }
 
+.underline { 
+    text-decoration: underline; 
+}
+
+.crossed { 
+    text-decoration: line-through;
+}
+
 .quote {
     border-left: 2px solid; 
     padding-left: 8px;
     display: inline-block; 
+}
+
+.code {
+    font-family: monospace;
+    border: 1px solid var(--color-background);
+    padding: 8px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    overflow-x: auto;
 }
